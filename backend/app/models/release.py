@@ -12,3 +12,5 @@ class Release(Base):
 
     artist = relationship("Artist", back_populates="releases")
     ratings = relationship("Rating", back_populates="release")
+    reviews = relationship("Review", back_populates="release")
+    listens = relationship("Listen", back_populates="release")

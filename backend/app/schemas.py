@@ -36,3 +36,27 @@ class RatingOut(BaseModel):
 class RatingCreate(BaseModel):
     release_id: int
     score: float
+
+class ReviewOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    release: ReleaseOut
+    text: str
+    created_at: datetime
+
+class ReviewCreate(BaseModel):
+    release_id: int
+    text: str
+
+class ListenOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    release: ReleaseOut
+    listened_at: datetime
+    note: str | None = None
+
+class ListenCreate(BaseModel):
+    release_id: int
+    note: str | None = None

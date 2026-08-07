@@ -9,7 +9,6 @@ class Rating(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     release_id = Column(Integer, ForeignKey("releases.id"), nullable=False)
-
     score = Column(Float, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
