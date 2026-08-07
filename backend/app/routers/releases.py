@@ -11,7 +11,7 @@ router = APIRouter(prefix="/releases", tags=["releases"])
 def list_releases(db: Session = Depends(get_db)):
     return db.query(Release).all()
 
-@router.post("", response_model=ReleaseOut)
+@router.post("", response_model=ReleaseOut, status_code=201)
 def create_release(payload: ReleaseCreate, db: Session = Depends(get_db)):
     release = Release(**payload.model_dump())
     db.add(release)

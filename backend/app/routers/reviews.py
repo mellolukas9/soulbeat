@@ -14,7 +14,7 @@ def list_reviews(db: Session = Depends(get_db)):
     return db.query(Review).all()
 
 
-@router.post("", response_model=ReviewOut)
+@router.post("", response_model=ReviewOut,status_code=201)
 def create_review(payload: ReviewCreate, db: Session = Depends(get_db)):
     release = db.query(Release).filter(Release.id == payload.release_id).first()
     if not release:

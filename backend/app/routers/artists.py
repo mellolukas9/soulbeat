@@ -11,7 +11,7 @@ router = APIRouter(prefix="/artists", tags=["artists"])
 def list_artists(db: Session = Depends(get_db)):
     return db.query(Artist).all()
 
-@router.post("", response_model=ArtistOut)
+@router.post("", response_model=ArtistOut, status_code=201)
 def create_artist(payload: ArtistCreate, db: Session = Depends(get_db)):
     existing = db.query(Artist).filter(Artist.name == payload.name).first()
     if existing:

@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
 
 class ArtistOut(BaseModel):
@@ -47,7 +47,7 @@ class ReviewOut(BaseModel):
 
 class ReviewCreate(BaseModel):
     release_id: int
-    text: str
+    text: str = Field(min_length=1)
 
 class ListenOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)

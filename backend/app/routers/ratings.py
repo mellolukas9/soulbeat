@@ -14,7 +14,7 @@ def list_ratings(db: Session = Depends(get_db)):
     return db.query(Rating).all()
 
 
-@router.post("", response_model=RatingOut)
+@router.post("", response_model=RatingOut, status_code=201)
 def create_rating(payload: RatingCreate, db: Session = Depends(get_db)):
     release = db.query(Release).filter(Release.id == payload.release_id).first()
     if not release:

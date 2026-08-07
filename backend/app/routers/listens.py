@@ -14,7 +14,7 @@ def list_listens(db: Session = Depends(get_db)):
     return db.query(Listen).all()
 
 
-@router.post("", response_model=ListenOut)
+@router.post("", response_model=ListenOut, status_code=201)
 def create_listen(payload: ListenCreate, db: Session = Depends(get_db)):
     release = db.query(Release).filter(Release.id == payload.release_id).first()
     if not release:
